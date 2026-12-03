@@ -6,6 +6,8 @@ import ProductCategories from "./apparel/ProductCategories";
 import CapabilitiesSection from "./apparel/CapabilitiesSection"; 
 import ApparelProductCatalogue from "./apparel/ApparelProductCatalogue";
 import ContactSection from "@/components/shared/contact";
+import CategoryCarousel from "@/components/designs/apparel/CategoryCarousel";
+import { apparelCategories } from "@/config/apparelCatagories";
 export default function ApparelHome() {
   const config = designs.apparel;
 
@@ -83,7 +85,28 @@ export default function ApparelHome() {
           </div>
         </div>
       </section>
+
       <ApparelIntroduction/>
+      <section className="py-16 md:py-24">
+  <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
+    <div className="mb-8 max-w-2xl">
+      <h2 className="text-3xl font-medium text-[#202925] md:text-4xl">
+        Clothing for every purpose.
+      </h2>
+
+      <p className="mt-3 text-[#6B726C]">
+        Explore our range of garments, from professional workwear
+        to formal clothing and everyday essentials.
+      </p>
+    </div>
+
+    <CategoryCarousel
+      categories={apparelCategories}
+      variant="auto"
+      direction="left"
+    />
+  </div>
+</section>
       <ProductCategories/>
      <ApparelProductCatalogue />
       <CapabilitiesSection/>

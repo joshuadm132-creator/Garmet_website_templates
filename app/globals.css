@@ -18,6 +18,244 @@
     --foreground: #ededed;
   }
 }
+/* Category carousel */
+
+.category-carousel-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.category-carousel__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.category-carousel__heading h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 500;
+  color: #202925;
+}
+
+.category-carousel__controls {
+  display: flex;
+  gap: 8px;
+}
+
+.category-carousel__controls button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #c9cec7;
+  background: transparent;
+  color: #202925;
+  font-size: 20px;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.category-carousel__controls button:hover {
+  background: #202925;
+  color: white;
+}
+
+/* Viewport */
+
+.category-carousel__viewport {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+.category-carousel__viewport.is-auto {
+  overflow: hidden;
+}
+
+.category-carousel__viewport.is-manual {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-carousel__viewport.is-manual::-webkit-scrollbar {
+  display: none;
+}
+
+/* Track */
+
+.category-carousel__track {
+  display: flex;
+  width: max-content;
+  gap: 18px;
+}
+
+.category-carousel__track.is-animated {
+  animation: category-scroll-left 45s linear infinite;
+}
+
+.category-carousel__track.is-animated.direction-right {
+  animation-name: category-scroll-right;
+}
+
+.category-carousel__viewport:hover .category-carousel__track.is-animated {
+  animation-play-state: paused;
+}
+
+.category-carousel__track.is-static {
+  width: max-content;
+}
+
+/* Duplicate set */
+
+.category-carousel__duplicate {
+  display: flex;
+  gap: 18px;
+}
+
+/* Cards */
+
+.category-carousel__card {
+  position: relative;
+  display: block;
+  flex: 0 0 280px;
+  width: 280px;
+  height: 340px;
+  overflow: hidden;
+  color: white;
+  text-decoration: none;
+  background: #202925;
+  scroll-snap-align: start;
+}
+
+.category-carousel__image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 500ms ease;
+}
+
+.category-carousel__card:hover .category-carousel__image {
+  transform: scale(1.06);
+}
+
+.category-carousel__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 22, 18, 0.9) 0%,
+    rgba(15, 22, 18, 0.35) 48%,
+    rgba(15, 22, 18, 0.05) 100%
+  );
+}
+
+.category-carousel__content {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 24px;
+}
+
+.category-carousel__content h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.category-carousel__content p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 240px;
+}
+
+.category-carousel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  padding-bottom: 5px;
+}
+
+/* Continuous movement */
+
+@keyframes category-scroll-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes category-scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .category-carousel__heading {
+    margin-bottom: 16px;
+  }
+
+  .category-carousel__card {
+    flex-basis: 245px;
+    width: 245px;
+    height: 300px;
+  }
+
+  .category-carousel__content {
+    padding: 20px;
+  }
+
+  /* Stop animation on mobile so touch scrolling feels natural */
+
+  .category-carousel__viewport.is-auto {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  .category-carousel__viewport.is-auto::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-carousel__track.is-animated {
+    animation: none;
+  }
+
+  .category-carousel__duplicate {
+    display: none;
+  }
+
+  .category-carousel__card {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-carousel__track.is-animated {
+    animation: none;
+  }
+
+  .category-carousel__image {
+    transition: none;
+  }
+}
 
 body {
   background: var(--background);
