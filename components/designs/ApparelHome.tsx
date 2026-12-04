@@ -102,7 +102,7 @@ export default function ApparelHome() {
 
     <CategoryCarousel
       categories={apparelCategories}
-      variant="auto"
+       variant="auto"
       direction="left"
     />
   </div>
